@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17 лет любви | Годовщина свадьбы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd7e4 0%, #fff2f6 50%, #e6f0ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            color: #5a3e5e;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        header {
+            padding: 40px 0;
+            animation: fadeIn 2s;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #d64178;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: #8a4b7c;
+            margin-bottom: 30px;
+        }
+        
+        .heart-counter {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(214, 65, 120, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .counter-item {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #d64178;
+        }
+        
+        .counter-label {
+            font-size: 0.9rem;
+            color: #8a4b7c;
+        }
+        
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px auto;
+            max-width: 900px;
+        }
+        
+        .photo-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 350px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .photo-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(90, 62, 94, 0.15);
+            position: relative;
+            border: 2px dashed #d64178;
+        }
+        
+        .message-box:before {
+            content: "❤";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: #d64178;
+        }
+        
+        .wishes {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #5a3e5e;
+        }
+        
+        .signature {
+            font-size: 1.5rem;
+            color: #d64178;
+            font-weight: bold;
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(214, 65, 120, 0.5);
+            font-size: 20px;
+            animation: float 8s linear infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes float {
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.3rem; }
+            .counter-grid { grid-template-columns: repeat(2, 1fr); }
+            .photo-gallery { grid-template-columns: 1fr; }
+            .photo-item { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="hearts"></div>
+    
+    <div class="container">
+        <header>
+            <h1>17 лет вместе!</h1>
+            <p class="subtitle">С годовщиной свадьбы, наши любимые родители!</p>
+        </header>
+        
+        <div class="heart-counter">
+            <h2>Ваша любовь в цифрах:</h2>
+            <div class="counter-grid">
+                <div class="counter-item">
+                    <div class="counter-number" id="years">17</div>
+                    <div class="counter-label">года</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="days">6205</div>
+                    <div class="counter-label">дней</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="hours">148920</div>
+                    <div class="counter-label">часов</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="minutes">8935200</div>
+                    <div class="counter-label">минут</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="photo-gallery">
+            <div class="photo-item">
+                <img src="image1.jpg" alt="Наши лучшие моменты">
+                <div class="photo-caption"> </div>
+            </div>
+            <div class="photo-item">
+                <img src="image2.jpg" alt="Семейное счастье">
+                <div class="photo-caption"> </div>
+            </div>
+        </div>
+        
+        <div class="message-box">
+            <p class="wishes">Дорогие мама и папа! 17 лет - это тысячи счастливых моментов, преодоленных трудностей и безграничной любви. Спасибо, что подаете нам пример настоящих отношений. Желаем вам еще больше теплых вечеров, совместных увлечений и взаимопонимания. Любим вас!</p>
+            <p class="signature">Ваши дети</p>
+        </div>
+    </div>
+
+    <script>
+       
+        function getWeddingDate() {
+            const now = new Date();
+            const weddingYear = now.getFullYear() - 17;
+           
+            return new Date(weddingYear, now.getMonth(), now.getDate());
+        }
+
+
+        function updateTimeTogether() {
+            const weddingDate = getWeddingDate();
+            const now = new Date();
+            const diff = now - weddingDate;
+            
+
+            const years = 17; 
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor(diff / (1000 * 60));
+            
+
+            document.getElementById('years').textContent = years;
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+        }
+        
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 50;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.classList.add('heart');
+                
+
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.color = `rgba(214, 65, 120, ${Math.random() * 0.5 + 0.3})`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+
+        window.onload = function() {
+            updateTimeTogether();
+            createHearts();
+            
+
+            setInterval(updateTimeTogether, 60000);
+            
+
+            setInterval(() => {
+                location.reload();
+            }, 365 * 24 * 60 * 60 * 1000);
+        };
+    </script>
+</body>
+</html>
